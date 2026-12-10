@@ -1,45 +1,45 @@
 # Sky Jellies 3D Viewer
 
-Open [index.html](index.html) in Chrome or Edge. Internet access is required for Three.js r180; no local server or npm setup is needed.
+Open [index.html](index.html) in Chrome or Edge. Internet access is required for Three.js r180. No build or local server is needed.
 
-[Code index](#code-index) · [Edit guide](#edit-guide) · [Asset data](#asset-data) · [Notes](#notes)
+[Code index](#code-index) · [Edit guide](#edit-guide) · [Assets](#assets) · [Notes](#notes)
 
 ## Code index
 
 | File | Responsibility |
 | --- | --- |
-| [index.html](index.html) | Page content, controls, import map and startup. |
-| [css/style.css](css/style.css) | Layout, components and responsive styling. |
-| [js/viewer-core.js](js/viewer-core.js) | Model switching, camera, playback, interaction and rendering loop. |
-| [js/characters.js](js/characters.js) | Astronaut/drone shaders, facial animation and scanner alignment. |
-| [js/environment.js](js/environment.js) | Desk loading, camera presets, PBR materials, HDR lighting and shadows. |
+| [index.html](index.html) | Page, controls, process timeline, Three.js startup |
+| [css/style.css](css/style.css) | Layout and responsive styling |
+| [js/viewer-core.js](js/viewer-core.js) | Model selection, camera, animation, user controls and process timeline |
+| [js/characters.js](js/characters.js) | Custom character shaders, expressions and scanner alignment |
+| [js/environment.js](js/environment.js) | Desk GLB, camera presets, PBR, HDR sky and shadows |
 
 ## Edit guide
 
-| To change… | Open and find (Ctrl+F) |
+Search for these names in the linked file (Ctrl+F or Ctrl+Shift+O in VS Code).
+
+| Feature | Location |
 | --- | --- |
-| Character framing / Follow | [`fitCamera`](js/viewer-core.js#L134), `followStep` |
-| Model names / switching | [`selectModel`](js/viewer-core.js#L170) |
-| Playback / camera controls | [`connectUI`](js/viewer-core.js#L219), `render` |
-| Character colour / visor / eyes | [`fragmentShader`](js/characters.js#L71), `LegacyMaterials` |
-| Expression timing / scanner | [`FaceAnimation`](js/characters.js#L8), `ScannerAlignment` |
-| Desk camera angles | [`presetView`](js/environment.js#L39) |
-| Desk lighting defaults / shadows | [`defaults`](js/environment.js#L87), `EnvironmentLighting` |
-| Lighting slider ranges / labels | [`environment-lighting`](index.html#L94) |
-| Page text / contact link | [`services-section`](index.html#L144) |
+| Camera, switching, playback | [viewer-core.js](js/viewer-core.js): `fitCamera`, `selectModel`, `applyPose` |
+| Page-scroll/zoom behavior | [viewer-core.js](js/viewer-core.js): `initialize`, `connectUI` |
+| Drone reaction | [viewer-core.js](js/viewer-core.js): `sayHello`, `clickDrone`; [characters.js](js/characters.js): `FaceAnimation.update` |
+| Process timeline | [viewer-core.js](js/viewer-core.js): `steps`, `selectStep` |
+| Character materials and scanner | [characters.js](js/characters.js): `LegacyMaterials`, `ScannerAlignment` |
+| Desk cameras and lighting | [environment.js](js/environment.js): `presetView`, `subjectBounds`, `defaults`, `EnvironmentLighting` |
+| Layout and visible controls | [style.css](css/style.css): Final layout; [index.html](index.html) |
 
-## Asset data
+## Assets
 
-`data/` contains generated model, texture and animation payloads, not hand-written application logic. Long base64 strings are intentional; do not edit them by hand.
-
-- [model-inline.js](data/model-inline.js) — astronaut and drone GLBs.
-- [face-data.js](data/face-data.js) — original eye textures and expression curves.
-- [environment-model.js](data/environment-model.js) — desk GLB (loaded on demand).
-- [environment-light-data.js](data/environment-light-data.js) — HDR pixels (loaded on demand).
-- [assets/](assets/) — logo, fallback previews and prerecorded drone video.
+`data/` contains generated Base64 model, eye and HDR data. Do not edit the encoded strings by hand. The environment and HDR data load on demand. `assets/` holds the video, previews, logo and genuine process images.
 
 ## Notes
 
-- Character shading and native GLB motion are independent of desk lighting. Scanner alignment and eye overlays are browser-side corrections; desk lighting approximates the Blender render.
-- Keep original GLBs, textures and exporter scripts in a separate development archive. Interactive geometry can be extracted from a public website; this is a private prototype.
-- In VS Code, open this README and press `Ctrl+Shift+V` for its clickable Markdown preview. On GitHub, relative links open the corresponding files automatically. Edit-guide links jump to source lines on GitHub. If your local Markdown viewer opens only the file, use `Ctrl+F` for the named function or `Ctrl+Shift+O` for symbols in VS Code.
+- Left drag orbits, right drag pans, and wheel zooms directly over the canvas. Outside the canvas, wheel scroll moves the page. Touch supports orbit and pinch zoom. Click the drone itself to trigger its happy expression.
+- Original GLBs and animation are unchanged. The drone's temporary happy expression is a browser-side reaction, not a new Blender animation. Desk lighting approximates the Blender render.
+- The scene remains a standalone submission build. Publishing interactive models exposes mesh data to visitors; do not upload without permission for all assets. Base64 is not protection.
+- Open this README in VS Code and press Ctrl+Shift+V for clickable file links.
+
+### Revised interactive viewer
+- Desk camera presets and numbered hotspots use eased transitions; direct orbit input interrupts a transition. Hotspots track the astronaut, drone, plant and phone (wide desk composition).
+- Wireframe renders a teal overlay on the original posed materials.
+- The desk drone screen uses a dark reflective PBR material; no animated face is added to the static environment.

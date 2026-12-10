@@ -35,14 +35,34 @@
       for(const light of lights)light.visible=false;
       return gltf;
     }
+    subjectBounds(info,key){
+      const T=this.THREE,box=new T.Box3();info.scene.updateMatrixWorld(true);
+      const figure=info.scene.getObjectByName('SJ_Head');
+      if(key==='astronaut'||key==='drone'){
+        const droneNames=new Set(['Material','Material.010','Blue Edge Glow.001','Material.011']);
+        figure?.traverse(o=>{if(!o.isMesh)return;const isDrone=droneNames.has(o.material?.name);if(isDrone===(key==='drone'))box.expandByObject(o,true);});
+      }else if(key==='plant'){
+        const plant=info.scene.getObjectByName('SJ_G-cactus_gasteria_1');if(plant)box.expandByObject(plant,true);
+      }else if(key==='desk'){
+        // Anchor the wide composition hotspot at the phone, rather than floating over the figures.
+        const phone=info.scene.getObjectByName('SJ_Phone Frame.001');if(phone)box.expandByObject(phone,true);
+      }
+      return box;
+    }
     /** Fit a named subject, not the room or the old camera's tabletop intersection. */
     presetView(info,camera,controls,preset='figures'){
       const T=this.THREE;
       if(preset==='original')return this.originalView(info,camera,controls);
+      if(preset==='room'){
+        const bounds=info.sceneBounds,center=bounds.getCenter(new T.Vector3()),dir=new T.Vector3(-.42,.42,.78).normalize();
+        camera.fov=43;const dist=this.fitDistance(bounds,center,dir,.72,.1);controls.target.copy(center);camera.position.copy(center).addScaledVector(dir,dist);controls.minDistance=.06;controls.maxDistance=Math.max(30,dist*2);camera.near=.005;camera.far=150;camera.updateProjectionMatrix();controls.update();return true;
+      }
       const figure=info.scene.getObjectByName('SJ_Head');
       if(!figure)return this.originalView(info,camera,controls);
       info.scene.updateMatrixWorld(true);
-      const bounds=new T.Box3().setFromObject(figure,true);
+      const close=['astronaut','drone','plant'].includes(preset);
+      const bounds=close?this.subjectBounds(info,preset):new T.Box3().setFromObject(figure,true);
+      if(bounds.isEmpty())return false;
       const figureBox=bounds.clone();
       if(preset==='desk'||preset==='overhead'){
         for(const name of ['SJ_G-cactus_gasteria_1','SJ_Phone Frame.001','SJ_Top cover','SJ_Plume_Final']){
@@ -52,12 +72,12 @@
       }
       // Include a small amount of the table beneath the figures for context.
       bounds.min.y=Math.min(bounds.min.y,figureBox.min.y-.012);
-      bounds.expandByScalar(.012);
+      bounds.expandByScalar(close?.006:.012);
       const center=bounds.getCenter(new T.Vector3());
-      const directions={figures:[-.42,.25,.87],desk:[-.42,.52,.74],side:[.68,.24,.69],overhead:[-.12,.94,.32]};
+      const directions={figures:[-.42,.25,.87],desk:[-.42,.52,.74],side:[.68,.24,.69],overhead:[-.12,.94,.32],astronaut:[-.22,.16,.96],drone:[.16,.12,.98],plant:[-.35,.28,.89]};
       const dir=new T.Vector3(...(directions[preset]||directions.figures)).normalize();
       camera.fov=43;
-      const dist=this.fitDistance(bounds,center,dir,preset==='figures'?.74:.77,.05);
+      const dist=this.fitDistance(bounds,center,dir,close?.67:preset==='figures'?.74:.77,.05);
       controls.minDistance=.06;controls.maxDistance=30;
       camera.near=.005;camera.far=150;
       controls.target.copy(center);camera.position.copy(center).addScaledVector(dir,dist);
@@ -141,6 +161,7 @@
           // The exported white fabric-sheen lobes are inappropriate on these
           // solid painted/metal/glass surfaces. Keep their authored PBR maps.
           if(['Black Metal Paint','Material.001','Blue Edge Glow','Grey','Material.008','Material','Blue Edge Glow.001'].includes(m.name) && 'sheen' in m)m.sheen=0;
+          if(m.name==='Blue Edge Glow.001'){m.color.setRGB(.0065,.0091,.0185);m.map=null;m.emissive?.setRGB(0,0,0);m.emissiveMap=null;m.metalness=1;m.roughness=.276; m.metalnessMap=null;m.roughnessMap=null;}
           if(m.name==='Black Metal Paint' && 'anisotropy' in m)m.anisotropy=Math.min(m.anisotropy,.2);
           for(const key of ['map','normalMap','roughnessMap','metalnessMap','aoMap']){
             const tex=m[key];if(tex){tex.anisotropy=Math.min(8,this.renderer.capabilities.getMaxAnisotropy());tex.needsUpdate=true;}

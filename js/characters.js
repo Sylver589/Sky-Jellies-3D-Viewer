@@ -34,10 +34,13 @@
       const a=Math.floor(f),b=Math.min(a+1,values.length-1);
       return Math.max(0,Math.min(1,values[a]+(values[b]-values[a])*(f-a)));
     }
-    update(seconds){
+    update(seconds,reaction=0){
       const [blink,happy,half,x,off]=props.map(p=>this.sample(p,seconds));
       // Use the same layered source weights as V7, rather than guessed time windows.
-      this.uniforms.uEyeWeights.value.set([1-Math.max(blink,happy,half,x,off),blink,happy,half,x]);
+      const weights=this.uniforms.uEyeWeights.value;
+      weights.set([1-Math.max(blink,happy,half,x,off),blink,happy,half,x]);
+      // A short visitor-triggered expression; the original timeline keeps running.
+      if(reaction>0){for(let i=0;i<weights.length;i++)weights[i]*=1-reaction;weights[2]+=reaction;}
     }
   }
   window.SJFaceAnimation=FaceAnimation;

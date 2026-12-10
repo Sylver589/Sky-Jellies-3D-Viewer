@@ -10,12 +10,12 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="brand" aria-label="Jaydn Nickie Portfolio prototype">
+    <div class="brand" aria-label="Jaydn Nickie portfolio">
       <img src="assets/logo.png" alt="Jaydn Nickie logo" />
       <span>JAYDN NICKIE</span>
     </div>
-    <span class="header-center">SKY JELLIES <span class="header-separator">/</span> MODEL COLLECTION</span>
-    <span class="prototype-badge"><span class="status-dot"></span> PRIVATE PROTOTYPE</span>
+    <nav class="header-nav" aria-label="Page sections"><a href="#viewer">3D viewer</a><a href="#process">Process</a><a href="#about">About</a></nav>
+    <span class="prototype-badge"><span class="status-dot"></span> 3D SHOWCASE</span>
   </header>
 
   <main>
@@ -25,23 +25,25 @@
         <h1 id="page-title">A little world.<br/><em>Every angle.</em></h1>
       </div>
       <div class="intro-aside">
-        <span class="number">01 / EXPERIMENTAL DISPLAY</span>
-        <p>Explore Sky Jellies characters and a realistic desk environment from every angle, including native GLB skeletal and shape-key drone motion, plus a recorded demonstration and a look at the 3D advertising work behind the project.</p>
-        <p class="intro-aside-small">The artwork is the interface. Give it a spin.</p>
+        <span class="number">3D MODELLING / ANIMATION / ADVERTISING</span>
+        <p>I worked on the characters and assets for Sky Jellies, a collaborative game project. Here you can inspect the astronaut, play the drone’s animation and explore a scene I put together to showcase them.</p>
+        <a class="intro-link" href="#viewer">Explore the models <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
-    <section class="presentation" aria-labelledby="viewer-title">
+    <section class="presentation" id="viewer" aria-labelledby="viewer-title">
       <div class="section-ribbon">
-        <span>ADDITIONAL DEMONSTRATION <b> / </b> 01</span>
+        <span>3D VIEWER <b> / </b> 01</span>
         <span class="ribbon-right">INTERACTIVE 3D <span class="tiny-square">■</span> LIVE MODEL</span>
       </div>
       <div class="viewer-layout">
-        <div class="viewer-stage" id="viewer-stage" tabindex="0" role="region" aria-label="Interactive Sky Jellies model viewer. Choose between the astronaut, drone and environment, drag to rotate, Shift-drag to pan, scroll to zoom.">
+        <div class="viewer-stage" id="viewer-stage" tabindex="0" role="region" aria-label="Interactive Sky Jellies model viewer. Choose a model. Left drag to orbit, right drag to pan, and scroll to zoom.">
+          <div class="model-viewport" id="model-viewport">
           <div class="stage-vignette" aria-hidden="true"></div>
           <div class="stage-grid" aria-hidden="true"></div>
           <img class="stage-poster" src="assets/astronaut_static_preview.png" alt="" aria-hidden="true" />
           <canvas id="model-canvas" aria-label="Interactive Sky Jellies 3D model"></canvas>
+          <div id="scene-hotspots" class="scene-hotspots" hidden aria-label="Desk scene points of interest"></div>
           <div class="stage-top">
             <div><span class="stage-kicker" id="stage-kicker">MODEL 001</span><span class="stage-title" id="viewer-title">The Astronaut</span></div>
             <span class="stage-mode">WEBGL <span class="blink-dot"></span> REAL-TIME</span>
@@ -49,13 +51,7 @@
           <button type="button" class="model-arrow model-arrow-prev" id="prev-model" aria-label="View previous model" title="Previous model"><span aria-hidden="true">‹</span></button>
           <button type="button" class="model-arrow model-arrow-next" id="next-model" aria-label="View next model" title="Next model"><span aria-hidden="true">›</span></button>
           <div class="stage-index" aria-live="polite"><span id="stage-model-count">01</span><span class="stage-index-slash"> / </span>03</div>
-          <div class="motion-controls" id="motion-controls" hidden role="group" aria-label="Drone animation playback">
-            <button type="button" id="motion-play" class="motion-play">Pause motion</button>
-            <button type="button" id="motion-restart" aria-label="Restart drone animation" title="Restart animation" class="motion-restart">↺</button>
-            <input id="motion-scrub" class="motion-scrub" type="range" min="0" max="1000" value="0" aria-label="Scrub drone animation timeline" />
-            <span id="motion-time" class="motion-time" aria-live="off">0:00 / 0:13</span>
-          </div>
-          <div class="stage-loader" id="stage-loader" role="status"><span class="loading-ring"></span><span>Preparing model geometry…</span></div>
+          <div class="stage-loader" id="stage-loader" role="status"><span class="loading-ring"></span><span>Loading the 3D model…</span></div>
           <div class="stage-error" id="stage-error" hidden role="alert"></div>
           <div class="environment-import" id="environment-import" hidden>
             <strong>Desk environment</strong><p>If the bundled scene cannot load, choose the original exported GLB. The file stays on your computer.</p>
@@ -64,18 +60,18 @@
             <small id="environment-status" role="status"></small>
           </div>
           <div class="stage-bottom">
-            <span class="gesture-copy" id="gesture-copy">DRAG TO ORBIT <span>·</span> SHIFT + DRAG TO PAN <span>·</span> SCROLL TO ZOOM</span>
+            <span class="gesture-copy" id="gesture-copy">LEFT DRAG TO ORBIT <span>·</span> RIGHT DRAG TO PAN <span>·</span> SCROLL TO ZOOM</span>
             <span class="model-stats" id="model-stats" aria-live="polite">GLB · MORPH TARGETS</span>
           </div>
+          </div><!-- model-viewport -->
+          <div class="control-dock">
+          <div class="motion-controls" id="motion-controls" hidden role="group" aria-label="Drone animation playback">
+            <button type="button" id="motion-play" class="motion-play">Pause motion</button>
+            <button type="button" id="motion-restart" aria-label="Restart drone animation" title="Restart animation" class="motion-restart">↺</button>
+            <input id="motion-scrub" class="motion-scrub" type="range" min="0" max="1000" value="0" aria-label="Scrub drone animation timeline" />
+            <span id="motion-time" class="motion-time" aria-live="off">0:00 / 0:13</span>
+          </div>
           <div class="viewer-toolbar" role="group" aria-label="Model viewer controls">
-            <div class="mode-tabs" role="group" aria-label="Drag mode">
-              <button class="tool is-active" id="mode-orbit" type="button" aria-pressed="true" title="Drag to orbit">Orbit</button>
-              <button class="tool" id="mode-pan" type="button" aria-pressed="false" title="Drag to pan">Pan</button>
-            </div>
-            <span class="tool-divider"></span>
-            <button class="tool" id="zoom-out" type="button" title="Zoom out" aria-label="Zoom out">−</button>
-            <button class="tool" id="zoom-in" type="button" title="Zoom in" aria-label="Zoom in">+</button>
-            <span class="tool-divider"></span>
             <button class="tool" id="auto-spin" type="button" aria-pressed="false" title="Rotate automatically">Auto-spin</button>
             <button class="tool" id="follow-motion" type="button" aria-pressed="false" title="Optional close-up camera follow; off shows world-space drone movement" hidden>Follow: off</button>
             <button class="tool" id="frame-motion" type="button" title="Frame the full drone flight" hidden>Frame motion</button>
@@ -85,12 +81,17 @@
             <button class="tool" id="reset-view" type="button" title="Reset the view">Reset</button>
             <button class="tool tool-fullscreen" id="fullscreen" type="button" title="Toggle full screen" aria-label="Toggle full screen">⛶ <span>Expand</span></button>
           </div>
+          <div class="control-hints">
+            <button class="tool settings-link" type="button" id="desk-settings" hidden>Camera &amp; lighting ↓</button>
+            <span id="reaction-status" class="sr-only" aria-live="polite"></span>
+          </div>
+          </div><!-- control-dock -->
         </div>
 
-        <aside class="viewer-aside">
+        <aside class="viewer-aside" id="model-settings" aria-label="Model information and settings">
           <div class="aside-topline">SKY JELLIES <span class="aside-counter">/ 01</span></div>
-          <h2>Not a<br/><i>turntable.</i><br/>A model.</h2>
-          <p id="aside-model-summary">Explore the astronaut as real geometry—then use the side arrows to switch to the drone or desk environment. Rotate, pan and zoom the models independently of the recorded animation below.</p>
+          <h2 id="aside-heading">The <i>astronaut</i></h2>
+          <p id="aside-model-summary">Inspect the model from different angles or turn on Wireframe to see its geometry.</p>
           <section id="environment-camera-presets" class="environment-lighting" hidden aria-label="Environment camera presets">
             <h3>Camera views</h3>
             <div class="camera-preset-grid">
@@ -99,7 +100,7 @@
               <button class="tool" type="button" data-environment-camera="side">Side angle</button>
               <button class="tool" type="button" data-environment-camera="overhead">Overhead</button>
             </div>
-            <p class="lighting-note">Choose a view, then orbit freely. Reset returns to Figures.</p>
+            <p class="lighting-note">Select a view, then drag to explore it. Reset returns to Figures.</p>
           </section>
           <section id="environment-lighting" class="environment-lighting" hidden aria-label="Lighting adjustments">
             <h3>Lighting adjustments</h3>
@@ -117,13 +118,13 @@
           <div class="feature-meta"><span>MODE</span><strong>Live 3D inspection</strong></div>
           <div class="feature-meta"><span>CONTROLS</span><strong>Rotate / Pan / Zoom</strong></div>
           <div class="feature-meta"><span>DISPLAY</span><strong id="aside-model-detail">Character model · material study</strong></div>
-          <div class="aside-footnote"><span class="asterisk">✳</span> Use the arrows to switch models and drag to orbit. The desk environment opens on the figures. Choose a camera preset to explore the desk or use Original view for the Blender composition. Use Frame room for a wider view. The drone starts in a wider three-quarter view with world-space motion enabled. Choose Frame motion for the full flight or Follow to track the drone. This GLB carries scanner and fin shape keys. The facial graphics still use separate expression images because the Blender shader-driven eye textures were not embedded.</div>
+          <p class="aside-footnote" id="aside-tip">Use the arrows to switch models. Left drag to orbit, right drag to pan, and scroll to zoom.</p>
         </aside>
       </div>
     </section>
 
     <section class="drone-section" aria-labelledby="drone-title">
-      <div class="section-ribbon"><span>ADDITIONAL DEMONSTRATION <b> / </b> 02</span><span class="ribbon-right">DRONE <span class="tiny-square">■</span> MOTION STUDY</span></div>
+      <div class="section-ribbon"><span>MOTION STUDY <b> / </b> 02</span><span class="ribbon-right">DRONE <span class="tiny-square">■</span> MOTION STUDY</span></div>
       <div class="drone-layout">
         <div class="drone-media">
           <video controls playsinline preload="metadata" poster="assets/drone_poster.webp" aria-label="Sky Jellies drone animation with original audio">
@@ -134,40 +135,56 @@
         </div>
         <div class="drone-info">
           <div class="aside-topline">SKY JELLIES <span class="aside-counter">/ 02</span></div>
-          <h2 id="drone-title">Another look.<br/><i>In motion.</i></h2>
-          <p>A short animated presentation of the Sky Jellies drone, highlighting its design, lighting and movement. Play the clip to see it as a finished motion piece alongside the interactive astronaut study.</p>
+          <h2 id="drone-title">The drone<br/><i>in motion.</i></h2>
+          <p>This is the original drone animation rendered in Blender. It shows the intended lighting, expressions and movement, alongside the real-time version above.</p>
           <span class="drone-hint">PLAYBACK · SOUND · FULLSCREEN</span>
         </div>
       </div>
     </section>
 
-    <section class="services-section" aria-labelledby="services-title">
-      <div class="section-ribbon"><span>ABOUT THE PROJECT <b> / </b> 03</span><span class="ribbon-right">THE WORK <span class="tiny-square">■</span> THE SERVICE</span></div>
+    <section class="process-section" id="process" aria-labelledby="process-title">
+      <div class="section-ribbon"><span>DEVELOPMENT PROCESS <b> / </b> 03</span><span class="ribbon-right">FROM SKETCH TO WEB</span></div>
+      <div class="process-heading"><div><div class="services-strap">BEHIND THE SCENES</div><h2 id="process-title">How I <em>built it.</em></h2></div><p>Choose a stage to see what changed between the first layout sketch and the interactive experience.</p></div>
+      <div class="process-tabs" role="group" aria-label="Development stages">
+        <button type="button" aria-pressed="true" data-process="0"><span>01</span> Layout</button>
+        <button type="button" aria-pressed="false" data-process="1"><span>02</span> Model</button>
+        <button type="button" aria-pressed="false" data-process="2"><span>03</span> Motion</button>
+        <button type="button" aria-pressed="false" data-process="3"><span>04</span> Lighting</button>
+        <button type="button" aria-pressed="false" data-process="4"><span>05</span> Testing</button>
+      </div>
+      <article class="process-panel" id="process-panel" aria-live="polite">
+        <figure class="process-figure"><img id="process-image" src="assets/process-sketch.webp" alt="Original hand-drawn website wireframe" loading="lazy"/><figcaption id="process-caption">Original layout sketch</figcaption></figure>
+        <div class="process-copy"><span class="services-card-index" id="process-step">01 / LAYOUT</span><h3 id="process-stage-title">Start with the artwork.</h3><p id="process-description">I planned the layout around a large model viewport, with the information beside it rather than on top of the artwork. The sketch also included navigation arrows and a separate story section.</p><p class="process-detail" id="process-detail">The final page keeps that structure, with a dedicated control area and a smaller sidebar on laptops.</p><button class="tool process-cta" id="process-view" type="button" data-model="0">Try the viewer ↑</button></div>
+      </article>
+    </section>
+
+    <section class="services-section" id="about" aria-labelledby="services-title">
+      <div class="section-ribbon"><span>ABOUT THE PROJECT <b> / </b> 04</span><span class="ribbon-right">THE WORK <span class="tiny-square">■</span> THE SERVICE</span></div>
       <div class="services-heading">
         <div class="services-strap">CHARACTER DESIGN / MOTION / PRESENTATION</div>
-        <h2 id="services-title">Made to stand out.<br/><em>Built to be seen.</em></h2>
-        <p>Sky Jellies is a collaborative game project. This showcase focuses on my contributions to its 3D visual identity—and how the same skills can support advertising and promotional work.</p>
+        <h2 id="services-title">My work.<br/><em>3D advertising.</em></h2>
+        <p>I worked on Sky Jellies with P1 Gaming. This page shows some of the assets I made and how I can use those same skills for advertising.</p>
       </div>
       <div class="services-grid">
         <article class="services-card">
           <div class="services-card-index">01 / MY CONTRIBUTION</div>
           <h3>What I created.</h3>
-          <p>My work on Sky Jellies included stylized 3D characters, creatures, props and environmental assets. The astronaut model and drone demonstration featured here are examples of that work.</p>
-          <p>The focus was on clear silhouettes, appealing forms and presentation that communicates the design from different angles—not just a single finished image.</p>
+          <p>I created stylized characters, creatures, props and environment assets for Sky Jellies. The astronaut and drone are two examples of my work.</p>
+          <p>For this showcase, I revisited the drone animation and built a realistic desk composition to present the models in a different setting.</p>
           <div class="services-tags"><span>3D Modeling</span><span>Stylized Asset Design</span><span>Visual Presentation</span></div>
         </article>
         <article class="services-card services-card-featured">
           <div class="services-card-index">02 / SERVICE SPOTLIGHT</div>
           <h3>3D advertising<br/>&amp; promotion.</h3>
-          <p>I create 3D visuals that help ideas, products and creative properties stand out: compelling presentation renders, character and prop showcases, and short animated promotional pieces.</p>
-          <p>This page demonstrates two approaches—interactive looks at 3D assets and a concise motion showcase. The goal is to give an audience something memorable to engage with.</p>
+          <p>I offer 3D modelling, product visualization and animated promotional content. I can create character or product showcases for a website, social media or an advertising campaign.</p>
+          <p>Depending on the project, I can deliver a finished render, a short animation or an interactive 3D presentation.</p>
           <a class="services-cta" href="mailto:jaydn_nickie@hotmail.com?subject=3D%20Advertising%20%26%20Promotional%20Visuals">Let's talk about a project <span aria-hidden="true">↗</span></a>
         </article>
       </div>
     </section>
-    <div class="privacy-note"><span>PRIVATE TEST BUILD</span><p>An interactive 3D model exposes viewable mesh geometry to the browser. Do not publish this test file or its model data to your public portfolio unless you're comfortable sharing an extractable version of the mesh.</p></div>
+    <div class="project-credit">Original 3D artwork and creative direction: Jaydn Nickie. Web implementation developed with AI assistance. Original game project: P1 Gaming.</div>
   </main>
-  <footer class="site-footer"><span>JAYDN NICKIE <span class="faint">/ SKY JELLIES</span></span><span>3D VIEWPORT PROTOTYPE · NOT LIVE</span></footer>
+  <footer class="site-footer"><span>JAYDN NICKIE <span class="faint">/ SKY JELLIES</span></span><span>INTERACTIVE 3D SHOWCASE</span></footer>
   <!-- Embedded character assets support local file opening. The desk and HDR data load on demand. -->
   <script src="data/model-inline.js"></script>
   <script src="js/environment.js"></script>
@@ -178,18 +195,18 @@
   {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
   </script>
   <script type="module">
-    import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-    window.startSkyJelliesGLBViewer({THREE, OrbitControls, GLTFLoader});
-  </script>
-  <script>
-    window.addEventListener('error', (e) => {
-      if (window.__sjViewerStarted) return;
-      const box=document.getElementById('stage-error');
-      if (box) {box.hidden=false;box.textContent='The 3D library could not load. Connect to the internet and reload this local prototype.';}
-      const loader=document.getElementById('stage-loader');if(loader)loader.hidden=true;
-    });
+    try {
+      const [THREE, { OrbitControls }, { GLTFLoader }] = await Promise.all([
+        import('three'), import('three/addons/controls/OrbitControls.js'),
+        import('three/addons/loaders/GLTFLoader.js')
+      ]);
+      await window.startSkyJelliesGLBViewer({THREE, OrbitControls, GLTFLoader});
+    } catch (error) {
+      const box = document.getElementById('stage-error');
+      box.hidden = false;
+      box.textContent = 'The 3D library could not load. Check your internet connection and reload. The video and process section are still available.';
+      document.getElementById('stage-loader').hidden = true;
+    }
   </script>
 </body>
 </html>
