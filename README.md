@@ -1,5 +1,9 @@
 # Sky Jellies 3D Viewer
 
+[Open the live viewer](https://sylver589.github.io/Sky-Jellies-3D-Viewer/) · [View the GitHub repository](https://github.com/Sylver589/Sky-Jellies-3D-Viewer)
+
+I’m Jaydn Nickie, a 3D artist on Sky Jellies, a collaborative game project with P1 Gaming. I modelled the astronaut and drone. For this showcase I refined the drone animation and staged both characters in a Blender desk scene. Use the arrows to switch between the two models and the scene.
+
 Open [index.html](index.html) in Chrome or Edge. Internet access is required for Three.js r180. No build or local server is needed.
 
 [Code index](#code-index) · [Edit guide](#edit-guide) · [Assets](#assets) · [Notes](#notes)

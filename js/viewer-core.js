@@ -199,7 +199,7 @@ window.startSkyJelliesGLBViewer = async ({THREE, OrbitControls, GLTFLoader}) => 
     $('stage-model-count').textContent=`0${index+1}`;
     $('aside-model-name').textContent='Sky Jellies · '+(['Astronaut','Drone','Desk Environment'][index]);
     $('aside-heading').textContent=['The astronaut','The drone','Desk environment'][index];
-    $('aside-model-summary').textContent=['Rotate the model to see its design from different angles. Switch on Wireframe to inspect the mesh.','Play or scrub my drone animation, or click the drone to see it react.','Explore the desk scene and change the camera angle or lighting to see how the models look in a realistic setting.'][index];
+    $('aside-model-summary').textContent=['Orbit the astronaut to inspect the helmet and suit from every angle. Turn on Wireframe to see the mesh.','Scrub through my drone animation to see how the eye and scanner move together. Click the drone to trigger a separate reaction.','I staged both characters as desktop figures. Select a numbered marker for a closer look, then change the sunlight to see how it falls across the models.'][index];
     $('aside-tip').textContent=['Use the arrows to switch between the three displays.','Follow tracks the drone; Frame motion shows its full flight. The timeline controls the original animation.','Use the camera presets or Original view for the Blender composition. Frame room shows the wider scene.'][index];
     $('aside-model-detail').textContent=['Character geometry · materials','Native GLB · rig · morph targets','Static GLB · environment · PBR'][index];
     const poster=stage.querySelector('.stage-poster');poster.hidden=index===2;
